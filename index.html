@@ -3,93 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm Sorry Aliza</title>
+    <title>For Aliza ❤️</title>
     <style>
-        /* Screen fix, no scrolling */
+        /* Screen Fix & Dark Theme */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         body {
             width: 100%;
             height: 100vh;
-            overflow: hidden;
-            background-color: #0a0a0a; /* Pure Dark Background */
+            background-color: #050505;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Arial', sans-serif;
         }
 
-        /* Red Glow Edge Box */
-        .apology-container {
-            background: #121212;
+        /* Red Glow Box */
+        .box {
+            background: #111;
             padding: 40px;
             border-radius: 20px;
             text-align: center;
-            max-width: 450px;
+            max-width: 400px;
             width: 90%;
-            /* Red Blur Glow Effect on Edges */
-            box-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
-            border: 1px solid rgba(255, 0, 0, 0.5);
-            position: relative;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            border: 1px solid #ff0000;
+            transition: all 0.5s ease;
         }
 
-        h1 {
-            color: #ff4d4d;
-            font-size: 2rem;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        p {
-            color: #e0e0e0;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            font-style: italic;
-        }
+        h1 { color: #ff4d4d; margin-bottom: 20px; font-size: 26px; }
+        p { color: #ccc; font-size: 17px; line-height: 1.6; margin-bottom: 30px; }
 
         .btn {
-            background: transparent;
-            color: #ff4d4d;
-            border: 2px solid #ff4d4d;
-            padding: 10px 25px;
-            border-radius: 30px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
-        }
-
-        .btn:hover {
             background: #ff4d4d;
             color: white;
-            box-shadow: 0 0 20px #ff4d4d;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff4d4d;
         }
 
-        /* Background floating effect (optional but looks good) */
-        .bg-glow {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 0, 0, 0.1);
-            filter: blur(80px);
-            border-radius: 50%;
-            z-index: -1;
+        /* Success Screen Style */
+        .success-screen {
+            display: none; /* Pehle chhupa rahega */
+            color: white;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .success-screen h2 {
+            font-size: 40px;
+            color: #ff4d4d;
+            text-shadow: 0 0 20px #ff0000;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-glow"></div>
-
-    <div class="apology-container">
-        <h1>Sorry Aliza ❤️</h1>
+    <div class="box" id="mainBox">
+        <h1>Sorry Aliza.. 🥺</h1>
         <p>
-            "Aliza, main jaanta hoon maine bad-tameezi ki aur hum lade. Main dil se maafi maangta hoon. Tum mere liye sab kuch ho aur main hamari pehli anniversary aise kharab nahi karna chahta. Please gussa khatam kar do, I'm really sorry."
+            "Mujhe pata hai main bohot larta hoon, par tumhare bina reh bhi nahi sakta. Please meri pehli anniversary kharab mat karo aur mujhe maaf kar do."
         </p>
-        <button class="btn" onclick="alert('Thank you Aliza! Happy Anniversary ❤️')">I Forgive You</button>
+        <button class="btn" onclick="showThanks()">Maaf Kiya ❤️</button>
     </div>
+
+    <div class="success-screen" id="thanksPage">
+        <h2>Thank You Aliza! ❤️</h2>
+        <p style="font-size: 24px;">I Love You So Much!</p>
+        <div style="font-size: 50px; margin-top: 20px;">✨💍🌹</div>
+    </div>
+
+    <script>
+        function showThanks() {
+            // Pura purana box hata do
+            document.getElementById('mainBox').style.display = 'none';
+            // Naya Thank You wala page dikha do
+            document.getElementById('thanksPage').style.display = 'block';
+            // Background glow barha do
+            document.body.style.backgroundColor = "#100000";
+        }
+    </script>
 
 </body>
 </html>
